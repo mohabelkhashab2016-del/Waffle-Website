@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waffle shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff6dc;--card:#fffdf6;--ink:#3d2112;--syrup:#a9540f;--butter:#ffc83d;--line:#e8c98a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#24140c;--card:#331d11;--ink:#ffefd0;--syrup:#ffb45c;--line:#6b4526}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+header{background-color:var(--butter);color:#3d2112;background-image:linear-gradient(#d98e1f 6px,transparent 6px),linear-gradient(90deg,#d98e1f 6px,transparent 6px);background-size:46px 46px;padding:48px 16px}
+h1{display:inline-block;background:var(--butter);margin:0;padding:4px 14px;border-radius:10px;font-size:clamp(2rem,7vw,4rem);font-weight:800}
+main{max-width:980px;margin:auto;padding:16px;display:grid;gap:24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.item,.box{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.item{display:flex;flex-direction:column}
+.item>div{padding:12px;flex:1;display:flex;flex-direction:column}
+.item .row{margin:auto 0 0;padding-top:10px}
+.top{display:block;padding:4px 0}
+.top input{width:auto;margin:0}
+summary{cursor:pointer;font-weight:600}
+#cartbtn{position:fixed;z-index:5;top:12px;right:12px;width:52px;height:52px;padding:0;border-radius:50%;border:2px solid #3d2112;display:grid;place-items:center}
+#count{position:absolute;top:-4px;right:-4px;min-width:22px;border-radius:11px;background:#3d2112;color:#fff;font-size:13px}
+#cartbox{scroll-margin-top:76px}
+#salebtn{position:fixed;z-index:5;top:72px;right:12px;width:52px;height:52px;padding:0;border-radius:50%;border:2px solid #3d2112;font-size:24px}
+#dot{position:absolute;top:0;right:0;width:14px;height:14px;border-radius:50%;background:#e0121f;border:2px solid #fff}
+#dot[hidden]{display:none}
+#sales{color:var(--ink);width:min(90vw,360px)}
+.item img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.box{padding:16px}
+h2,h3{margin:0 0 6px}
+button,.btn{font:inherit;font-weight:600;background:var(--butter);color:#3d2112;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+input,textarea,select{font:inherit;width:100%;padding:8px;margin:4px 0 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+.price{color:var(--syrup);font-weight:800}
+#admin{display:none}
+#admin [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#langs{margin:-36px 0 16px;display:flex;gap:4px;justify-content:flex-start;padding-right:60px}
+#langs button{padding:4px 10px;border:2px solid #3d2112;background:#fff6dc}
+#langs button[aria-pressed=true]{background:#3d2112;color:#fff}
+.deco,.fanous{display:none}
+.kahk #kahk,.sheep #sheep{display:inline-block;vertical-align:middle;margin-inline-start:8px;background:var(--butter);border-radius:10px;padding:4px}
+#sheep{font-size:44px;line-height:1.2}
+.ramadan .fanous{display:block;position:fixed;top:40%;width:28px;pointer-events:none;z-index:4}
+.fanous.left{left:4px}.fanous.right{right:4px}
+.ramadan main{padding-inline:36px}
+:where(button){position:relative}
+.xmas button::before{content:"";position:absolute;top:-8px;left:0;right:0;height:18px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%2024%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%27.3%27%20stop-color%3D%27%23fff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23cfe0f2%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill%3D%27url%28%23g%29%27%20d%3D%27M1%2013C1%208%207%207%2012%208C16%202%2027%201%2033%205C40%200%2053%201%2058%205C66%201%2077%202%2082%206C90%202%20102%203%20106%208C114%207%20119%209%20119%2013C119%2016%20114%2016%20111%2014C108%2013%20107%2015%20106%2018C105%2022%20100%2022%2099%2018C98%2013%2093%2012%2087%2014C80%2016%2076%2012%2070%2013C66%2014%2066%2017%2065%2020C64%2023%2059%2023%2058%2019C58%2014%2052%2013%2045%2014C37%2016%2033%2012%2027%2014C24%2015%2024%2016%2023%2018C22%2021%2018%2020%2017%2017C16%2013%2012%2013%208%2015C4%2016%201%2016%201%2013Z%27/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 1px rgba(40,70,110,.45))}
+header{padding-right:76px}
+#lock{justify-self:end;background:none;width:40px;height:40px;padding:9px}
+@media(prefers-color-scheme:dark){#lock{opacity:.15}}
+#gate{color:var(--ink);max-width:300px}
+</style>
+</head>
+<body>
+<header><div id="langs" dir="ltr"><button type="button" data-l="en">English</button><button type="button" data-l="ar">العربية</button><button type="button" data-l="ru">Русский</button></div><h1 id="name"></h1><span id="kahk" class="deco" role="img" aria-label="Plate of kahk"><svg width="72" height="50" viewBox="0 0 80 54"><ellipse cx="40" cy="40" rx="38" ry="12" fill="#fff" stroke="#2f6f8f" stroke-width="2"/><circle cx="22" cy="34" r="10" fill="#e8b96a" stroke="#9a6524" stroke-width="1.5"/><path d="M18 34h8M22 30v8" stroke="#fff" stroke-width="2.5" stroke-dasharray="1.5 2"/><circle cx="42" cy="34" r="10" fill="#e8b96a" stroke="#9a6524" stroke-width="1.5"/><path d="M38 34h8M42 30v8" stroke="#fff" stroke-width="2.5" stroke-dasharray="1.5 2"/><circle cx="58" cy="34" r="10" fill="#e8b96a" stroke="#9a6524" stroke-width="1.5"/><path d="M54 34h8M58 30v8" stroke="#fff" stroke-width="2.5" stroke-dasharray="1.5 2"/><circle cx="32" cy="22" r="10" fill="#e8b96a" stroke="#9a6524" stroke-width="1.5"/><path d="M28 22h8M32 18v8" stroke="#fff" stroke-width="2.5" stroke-dasharray="1.5 2"/><circle cx="48" cy="22" r="10" fill="#e8b96a" stroke="#9a6524" stroke-width="1.5"/><path d="M44 22h8M48 18v8" stroke="#fff" stroke-width="2.5" stroke-dasharray="1.5 2"/></svg></span><span id="sheep" class="deco" role="img" aria-label="Sheep">🐑</span></header>
+<button id="cartbtn" type="button"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span id="count">0</span></button>
+<button id="salebtn" type="button">%<span id="dot" hidden></span></button>
+<dialog id="sales" class="box"><h2 data-t="sales">Sales and promotions</h2><div id="promolist"></div><form method="dialog"><button data-t="close">Close</button></form></dialog>
+<svg class="fanous left" viewBox="0 0 40 90" aria-hidden="true"><path d="M20 0V14" stroke="#b8860b" stroke-width="2"/><circle cx="20" cy="17" r="4" fill="none" stroke="#b8860b" stroke-width="2"/><path d="M8 34Q20 14 32 34Z" fill="#b8860b"/><path d="M8 34H32L36 52L29 72H11L4 52Z" fill="#ffd34d" stroke="#8a5a0a" stroke-width="2"/><path d="M14 34L11 52L16 72M26 34L29 52L24 72M4 52H36" fill="none" stroke="#8a5a0a" stroke-width="2"/><path d="M11 72H29L33 80H7Z" fill="#b8860b"/></svg><svg class="fanous right" viewBox="0 0 40 90" aria-hidden="true"><path d="M20 0V14" stroke="#b8860b" stroke-width="2"/><circle cx="20" cy="17" r="4" fill="none" stroke="#b8860b" stroke-width="2"/><path d="M8 34Q20 14 32 34Z" fill="#b8860b"/><path d="M8 34H32L36 52L29 72H11L4 52Z" fill="#ffd34d" stroke="#8a5a0a" stroke-width="2"/><path d="M14 34L11 52L16 72M26 34L29 52L24 72M4 52H36" fill="none" stroke="#8a5a0a" stroke-width="2"/><path d="M11 72H29L33 80H7Z" fill="#b8860b"/></svg>
+<main>
+<section id="admin" class="box" dir="ltr" lang="en">
+  <h2>Edit your shop</h2>
+  <p><button type="button" id="t-shop">Shop</button> <button type="button" id="t-events">Events</button></p>
+  <div id="tab-shop">
+  <label>Shop name<input id="a-name"></label>
+  <label>Email that receives orders<input id="a-email" type="email"></label>
+  <label>Currency<input id="a-cur"></label>
+  <h3>Sales and promotions</h3>
+  <div id="a-promos"></div>
+  <p><button id="addpromo" type="button">Add promotion</button></p>
+  <h3>Items</h3>
+  <div id="a-items"></div>
+  <h3>Toppings</h3>
+  <div id="a-tops"></div>
+  <p><button id="addtop" type="button">Add topping</button></p>
+  <p><button id="add">Add item</button></p>
+  </div>
+  <div id="tab-events" hidden><p>Tick an event to show its decoration. It stays on until you untick it.</p><div id="a-events"></div></div>
+  <div class="row"><button id="save">Download updated website</button></div>
+  <p>Upload the downloaded file to your host to make changes live.</p>
+</section>
+<section class="grid" id="menu"></section>
+<section class="box" id="cartbox">
+  <h2 data-t="order">Your order</h2>
+  <div id="cart"></div>
+  <form id="order">
+    <label><span data-t="name">Name</span><input name="Name" required></label>
+    <label><span data-t="phone">Phone</span><input name="Phone" type="tel" required></label>
+    <label><span data-t="flat">Flat number</span><input name="Flat number" required></label>
+    <label><span data-t="notes">Notes</span><textarea name="Notes"></textarea></label>
+    <button id="send" data-t="send">Place order</button>
+  </form>
+  <p id="msg" role="status"></p>
+</section>
+<button id="lock" type="button" aria-label="Owner login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+</main>
+<dialog id="gate" class="box"><form method="dialog" id="codeform">
+  <label><span data-t="code">Enter the code</span><input id="code" type="password" inputmode="numeric" autocomplete="off"></label>
+  <p id="wrong" role="alert"></p>
+  <button data-t="open">Open editor</button> <button type="button" id="cancel" data-t="cancel">Cancel</button>
+</form></dialog>
+<script type="application/json" id="data">{"name":"Waffle House","email":"","currency":"EGP","items":[{"n":"Classic waffle","d":"Crisp outside, soft inside, with butter and syrup.","p":60,"i":""},{"n":"Chocolate waffle","d":"Covered in warm chocolate sauce.","p":80,"i":""},{"n":"Strawberry waffle","d":"Fresh strawberries and cream.","p":90,"i":""}]}</script>
+<script>
+const $=s=>document.querySelector(s);
+const S=JSON.parse($('#data').textContent);
+const cart=new Map();
+S.toppings=S.toppings||[{n:'Nutella',p:20},{n:'Banana',p:15},{n:'Ice cream',p:25}];
+const uid=()=>Math.random().toString(36).slice(2);
+S.toppings.forEach(t=>t.id=t.id||uid());
+const topsFor=x=>S.toppings.filter(t=>!(x.no||[]).includes(t.id));
+function addLine(x,list,boxes){
+  const picked=list.filter((t,i)=>boxes[i].checked);
+  const n=x.n+(picked.length?' with '+picked.map(t=>t.n).join(', '):'');
+  const p=picked.reduce((a,t)=>a+t.p,x.p);
+  const line=[...cart.keys()].find(l=>l.base===x&&l.n===n&&l.p===p)||{base:x,n,p,tops:picked};
+  boxes.forEach(b=>b.checked=false);
+  qty(line,1);
+}
+let dirty=false;
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const money=v=>v.toFixed(2).replace(/\.00$/,'')+' '+S.currency;
+const total=()=>[...cart].reduce((t,[x,q])=>t+x.p*q,0);
+function qty(x,d){const q=(cart.get(x)||0)+d;q>0?cart.set(x,q):cart.delete(x);drawCart()}
+function drawMenu(){
+  $('#name').textContent=document.title=T(S.name);
+  $('#menu').replaceChildren(...S.items.map(x=>{
+    const list=topsFor(x),boxes=list.map(()=>el('input',{type:'checkbox'}));
+    const extras=list.length?el('details',{},el('summary',{textContent:L('extras')}),
+      ...list.map((t,i)=>el('label',{className:'top'},boxes[i],` ${T(t.n)} (+${show(t.p)})`))):'';
+    return el('article',{className:'item'},
+      x.i?el('img',{src:x.i,alt:T(x.n)}):el('span',{className:'ph'}),
+      el('div',{},el('h3',{textContent:T(x.n)}),el('p',{textContent:T(x.d)}),extras,
+        el('div',{className:'row'},el('span',{className:'price',textContent:show(x.p)}),
+          el('button',{textContent:L('add'),onclick:()=>addLine(x,list,boxes)}))));
+  }));
+}
+function drawCart(){
+  const n=[...cart.values()].reduce((a,b)=>a+b,0);
+  $('#count').textContent=n;$('#cartbtn').ariaLabel=L('view')+': '+n;
+  const rows=[...cart].map(([x,q])=>el('div',{className:'row'},
+    el('span',{textContent:`${q} × ${T(x.base.n)}${x.tops.length?' '+L('with')+' '+x.tops.map(t=>T(t.n)).join(', '):''} (${show(x.p*q)})`}),
+    el('span',{},el('button',{textContent:'−',ariaLabel:L('less'),onclick:()=>qty(x,-1)}),' ',
+      el('button',{textContent:'+',ariaLabel:L('more'),onclick:()=>qty(x,1)}))));
+  $('#cart').replaceChildren(...rows,el('p',{className:'price',textContent:rows.length?L('total')+': '+show(total()):L('empty')}));
+}
+const digits=t=>t.replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15);
+async function english(text,to='en'){
+  if(!text)return text;
+  const from=/[\u0600-\u06FF]/.test(text)?'ar':/[\u0400-\u04FF]/.test(text)?'ru':to==='en'?'Autodetect':'en';
+  if(from===to)return text;
+  try{
+    const parts=text.match(/[\s\S]{1,120}(\s|$)|[\s\S]{1,120}/g);
+    const done=await Promise.all(parts.map(async q=>{
+      const r=await fetch(`https://api.mymemory.translated.net/get?langpair=${from}|${to}&q=${encodeURIComponent(q)}`,{signal:AbortSignal.timeout(6000)});
+      const j=await r.json();
+      if(+j.responseStatus!==200)throw 0;
+      return j.responseData.translatedText;
+    }));
+    return done.join(' ');
+  }catch{return text}
+}
+const UI={
+en:{sales:'Sales and promotions',close:'Close',nosales:'There are no promotions right now.',order:'Your order',name:'Name',phone:'Phone',flat:'Flat number',notes:'Notes',send:'Place order',code:'Enter the code',open:'Open editor',cancel:'Cancel',add:'Add to cart',extras:'Extra toppings',total:'Total',empty:'Your cart is empty. Add a waffle from the menu.',with:'with',view:'View cart',less:'Remove one',more:'Add one',first:'Add at least one item first.',noemail:'The shop has not set an order email yet.',sending:'Sending…',sent:'Order sent. We will call you to confirm.',fail:'Your order was not sent. Please try again or contact the shop.'},
+ar:{sales:'العروض والتخفيضات',close:'إغلاق',nosales:'لا توجد عروض حاليًا.',order:'طلبك',name:'الاسم',phone:'رقم الهاتف',flat:'رقم الشقة',notes:'ملاحظات',send:'أرسل الطلب',code:'أدخل الرمز',open:'فتح المحرر',cancel:'إلغاء',add:'أضف إلى السلة',extras:'إضافات',total:'الإجمالي',empty:'سلتك فارغة. أضف وافل من القائمة.',with:'مع',view:'عرض السلة',less:'إزالة واحد',more:'إضافة واحد',first:'أضف صنفًا واحدًا على الأقل.',noemail:'لم يحدد المتجر بريدًا للطلبات بعد.',sending:'جارٍ الإرسال…',sent:'تم إرسال الطلب. سنتصل بك للتأكيد.',fail:'لم يتم إرسال طلبك. حاول مرة أخرى أو تواصل مع المتجر.'},
+ru:{sales:'Скидки и акции',close:'Закрыть',nosales:'Сейчас акций нет.',order:'Ваш заказ',name:'Имя',phone:'Телефон',flat:'Номер квартиры',notes:'Комментарий',send:'Оформить заказ',code:'Введите код',open:'Открыть редактор',cancel:'Отмена',add:'В корзину',extras:'Добавки',total:'Итого',empty:'Корзина пуста. Добавьте вафлю из меню.',with:'с добавками:',view:'Открыть корзину',less:'Убрать одну',more:'Добавить одну',first:'Сначала добавьте хотя бы один товар.',noemail:'Магазин ещё не указал почту для заказов.',sending:'Отправка…',sent:'Заказ отправлен. Мы позвоним для подтверждения.',fail:'Заказ не отправлен. Попробуйте ещё раз или свяжитесь с магазином.'}};
+const KNOWN={
+en:{},
+ar:{'Waffle House':'بيت الوافل','Classic waffle':'وافل كلاسيك','Chocolate waffle':'وافل بالشوكولاتة','Strawberry waffle':'وافل بالفراولة','Crisp outside, soft inside, with butter and syrup.':'مقرمش من الخارج وطري من الداخل، مع الزبدة والشراب.','Covered in warm chocolate sauce.':'مغطى بصوص الشوكولاتة الدافئ.','Fresh strawberries and cream.':'فراولة طازجة وكريمة.','Nutella':'نوتيلا','Banana':'موز','Ice cream':'آيس كريم','EGP':'ج.م'},
+ru:{'Waffle House':'Вафельный дом','Classic waffle':'Классическая вафля','Chocolate waffle':'Шоколадная вафля','Strawberry waffle':'Клубничная вафля','Crisp outside, soft inside, with butter and syrup.':'Хрустящая снаружи, мягкая внутри, с маслом и сиропом.','Covered in warm chocolate sauce.':'С тёплым шоколадным соусом.','Fresh strawberries and cream.':'Свежая клубника и сливки.','Nutella':'Нутелла','Banana':'Банан','Ice cream':'Мороженое','EGP':'EGP'}};
+let lang='en',msgKey='';
+const L=k=>UI[lang][k];
+const asked=new Set();
+function T(text){
+  if(!text)return text;
+  if(KNOWN[lang][text])return KNOWN[lang][text];
+  const l=lang,id=l+text,foreign=/[\u0600-\u06FF\u0400-\u04FF]/.test(text);
+  if((l!=='en'||foreign)&&!asked.has(id)){
+    asked.add(id);
+    english(text,l).then(t=>{if(t===text)return;KNOWN[l][text]=t;drawMenu();drawCart();drawPromos()});
+  }
+  return text;
+}
+const show=v=>money(v).replace(S.currency,T(S.currency));
+const say=k=>{msgKey=k;$('#msg').textContent=k?L(k):''};
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=L(n.dataset.t));
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  say(msgKey);drawMenu();drawCart();drawPromos();
+}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('#order').onsubmit=async e=>{
+  e.preventDefault();
+  if(!cart.size)return say('first');
+  if(!S.email)return say('noemail');
+  const f=Object.fromEntries(new FormData(e.target));
+  let items=[...cart].map(([x,q])=>`${q} x ${x.n}`).join('; ');
+  const sum=money(total()),notes=f.Notes.trim();
+  $('#send').disabled=true;say('sending');
+  if(/[\u0600-\u06FF\u0400-\u04FF]/.test(items))items=await english(items);
+  const translated=await english(notes);
+  const body={
+    Message:`${f.Name} has ordered ${items} at the flat number ${digits(f['Flat number'])}. His notes are ${translated||'none'}`,
+    Phone:digits(f.Phone),
+    Total:sum,
+    _subject:'New waffle order from '+f.Name,
+    _template:'box'
+  };
+  if(translated!==notes)body['Original notes']=notes;
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(S.email),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+    const j=await r.json();
+    if(!r.ok||String(j.success)!=='true')throw 0;
+    cart.clear();drawCart();e.target.reset();say('sent');
+  }catch{say('fail')}
+  $('#send').disabled=false;
+};
+function field(label,x,key,type='text'){
+  return el('label',{},label,el('input',{type,value:x[key],oninput:e=>{cart.clear();x[key]=type==='number'?Math.max(0,+e.target.value):e.target.value;dirty=true;drawMenu();drawCart()}}));
+}
+function photo(x,file){
+  const img=new Image();
+  img.onload=()=>{const k=Math.min(1,800/img.width),c=el('canvas',{width:img.width*k,height:img.height*k});
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);x.i=c.toDataURL('image/jpeg',.8);dirty=true;drawMenu();URL.revokeObjectURL(img.src)};
+  img.onerror=()=>alert('That picture could not be read. Try a JPG or PNG.');
+  img.src=URL.createObjectURL(file);
+}
+S.promos=S.promos||[];
+function active(x){
+  const d=new Date().toLocaleDateString('en-CA');
+  return x.text.trim()&&(!x.from||d>=x.from)&&(!x.to||d<=x.to);
+}
+const HOLIDAYS={'Ramadan':['2027-02-08','2027-03-09'],'Eid Al Fitr':['2027-03-09','2027-03-12'],'Eid Al Adha':['2027-05-16','2027-05-19'],'Christmas':null};
+function holidayField(x){
+  const sel=el('select',{},el('option',{value:'',textContent:'None (choose dates)'}),...Object.keys(HOLIDAYS).map(h=>el('option',{value:h,textContent:h})));
+  sel.value=x.holiday||'';
+  sel.onchange=()=>{
+    x.holiday=sel.value;
+    if(sel.value){
+      let d=HOLIDAYS[sel.value];
+      if(!d){const now=new Date(),y=now.getFullYear()+(now.getMonth()===11&&now.getDate()>25?1:0);d=[y+'-12-24',y+'-12-25']}
+      [x.from,x.to]=d;
+    }
+    dirty=true;drawPromoAdmin();drawPromos();
+  };
+  return el('label',{},'Holiday or event',sel);
+}
+function dateField(label,x,key){
+  return el('label',{},label,el('input',{type:'date',value:x[key]||'',oninput:e=>{x[key]=e.target.value;dirty=true;drawPromos()}}));
+}
+setInterval(()=>drawPromos(),60000);
+function decorate(){
+  const d=new Date().toLocaleDateString('en-CA');
+  for(const [h,c] of [['Christmas','xmas'],['Ramadan','ramadan'],['Eid Al Fitr','kahk'],['Eid Al Adha','sheep']])
+    document.body.classList.toggle(c,(S.events||[]).includes(h)||S.promos.some(x=>x.holiday===h&&(!x.from||d>=x.from)&&(!x.to||d<=x.to)));
+}
+function drawPromos(){
+  decorate();
+  $('#dot').hidden=!S.promos.some(active);
+  if(!$('#sales').open)return;
+  const list=S.promos.filter(active);
+  $('#promolist').replaceChildren(...(list.length?list.map(x=>el('p',{textContent:T(x.text)})):[el('p',{textContent:L('nosales')})]));
+}
+function drawPromoAdmin(){
+  $('#a-promos').replaceChildren(...S.promos.map((x,i)=>el('fieldset',{},
+    el('label',{},'Promotion',el('textarea',{value:x.text,oninput:e=>{x.text=e.target.value;dirty=true;drawPromos()}})),
+    holidayField(x),dateField('Start date',x,'from'),dateField('End date',x,'to'),
+    el('button',{textContent:'Delete promotion',onclick:()=>{S.promos.splice(i,1);dirty=true;drawPromoAdmin();drawPromos()}}))));
+}
+$('#salebtn').onclick=()=>{$('#sales').showModal();$('#salebtn').ariaLabel=L('sales');drawPromos()};
+S.events=S.events||[];
+$('#a-events').replaceChildren(...Object.keys(HOLIDAYS).map(h=>el('label',{className:'top'},
+  el('input',{type:'checkbox',checked:S.events.includes(h),onchange:e=>{
+    S.events=S.events.filter(x=>x!==h);if(e.target.checked)S.events.push(h);
+    dirty=true;decorate()}}),' '+h)));
+function tab(name){
+  for(const t of ['shop','events']){$('#tab-'+t).hidden=t!==name;$('#t-'+t).setAttribute('aria-pressed',t===name)}
+}
+$('#t-shop').onclick=()=>tab('shop');$('#t-events').onclick=()=>tab('events');tab('shop');
+$('#addpromo').onclick=()=>{S.promos.push({text:''});dirty=true;drawPromoAdmin()};
+function drawToppings(){
+  $('#a-tops').replaceChildren(...S.toppings.map((t,i)=>el('fieldset',{},
+    el('div',{onchange:drawAdmin},field('Topping name',t,'n')),field('Extra price',t,'p','number'),
+    el('button',{textContent:'Delete topping',onclick:()=>{S.toppings.splice(i,1);cart.clear();dirty=true;drawToppings();drawAdmin();drawMenu();drawCart()}}))));
+}
+function drawAdmin(){
+  $('#a-items').replaceChildren(...S.items.map((x,n)=>el('fieldset',{},
+    field('Item name',x,'n'),field('Description',x,'d'),field('Price',x,'p','number'),
+    el('label',{},'Picture',el('input',{type:'file',accept:'image/*',onchange:e=>e.target.files[0]&&photo(x,e.target.files[0])})),
+    el('p',{textContent:'Toppings for this waffle:'}),
+    ...S.toppings.map(t=>el('label',{className:'top'},
+      el('input',{type:'checkbox',checked:!(x.no||[]).includes(t.id),onchange:e=>{
+        x.no=(x.no||[]).filter(id=>id!==t.id);if(!e.target.checked)x.no.push(t.id);
+        cart.clear();dirty=true;drawMenu();drawCart()}}),' '+t.n)),
+    el('button',{textContent:'Delete item',onclick:()=>{S.items.splice(n,1);cart.clear();dirty=true;drawAdmin();drawMenu();drawCart()}}))));
+}
+for(const [id,key] of [['#a-name','name'],['#a-email','email'],['#a-cur','currency']]){
+  $(id).value=S[key];$(id).oninput=e=>{S[key]=e.target.value.trim();dirty=true;drawMenu();drawCart()};
+}
+$('#cartbtn').onclick=()=>$('#cartbox').scrollIntoView({behavior:'smooth'});
+$('#lock').onclick=()=>{$('#code').value='';$('#wrong').textContent='';$('#gate').showModal()};
+$('#cancel').onclick=()=>$('#gate').close();
+$('#codeform').onsubmit=e=>{
+  if($('#code').value!=='5748'){e.preventDefault();$('#code').value='';return}
+  $('#admin').style.display='block';
+  setTimeout(()=>$('#admin').scrollIntoView({behavior:'smooth'}));
+};
+$('#addtop').onclick=()=>{S.toppings.push({id:uid(),n:'New topping',p:0});dirty=true;drawToppings();drawAdmin();drawMenu()};
+$('#add').onclick=()=>{S.items.push({n:'New waffle',d:'',p:0,i:''});dirty=true;drawAdmin();drawMenu()};
+$('#save').onclick=()=>{
+  const page=document.documentElement.cloneNode(true);
+  for(const s of ['#menu','#cart','#a-items','#a-tops','#a-promos','#a-events','#promolist','#msg','#name'])page.querySelector(s).replaceChildren();
+  page.querySelector('#admin').removeAttribute('style');
+  page.querySelector('#gate').removeAttribute('open');
+  page.querySelector('#sales').removeAttribute('open');
+  page.querySelector('#code').removeAttribute('value');
+  page.querySelector('#wrong').textContent='';
+  page.querySelector('#send').removeAttribute('disabled');
+  page.querySelector('#data').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+  const a=el('a',{href:URL.createObjectURL(new Blob(['<!doctype html>\n'+page.outerHTML],{type:'text/html'})),download:'index.html'});
+  a.click();dirty=false;
+};
+onbeforeunload=e=>{if(dirty)e.preventDefault()};
+drawAdmin();drawToppings();drawPromoAdmin();setLang('en');
+</script>
+</body>
+</html>
